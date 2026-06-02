@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Defined Function with Input</title>
+</head>
+<body>
+
+    <div class="container">
+        <h1>User Defined Function</h1>
+
+        
+        <input type="number" id="num1" placeholder="Enter first number">
+
+        <input type="number" id="num2" placeholder="Enter second number">
+
+      
+        <br>
+        <button onclick="calculateSum()">Calculate Sum</button>
+
+       
+        <p id="result"></p>
+    </div>
+
+    <script>
+
+        
+        function addNumbers(a, b) {
+            return a + b;
+        }
+
+        
+        function calculateSum() {
+
+            let number1 = parseFloat(document.getElementById("num1").value);
+
+            let number2 = parseFloat(document.getElementById("num2").value);
+
+            
+            let sum = addNumbers(number1, number2);
+
+           
+            document.getElementById("result").innerHTML =
+                "The Sum is: " + sum;
+        }
+
+    </script>
+
+</body>
+</html>
