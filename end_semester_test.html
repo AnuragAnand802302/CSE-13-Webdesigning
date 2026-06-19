@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Basic Vowel or Consonant Checker</title>
+    <style>
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        
+        body {
+            background-color: blue;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+         .card {
+            background: yellow;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            max-width: 350px;
+            width: 100%;
+        }
+
+        h2 {
+            color: red;
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+
+        p {
+            color: pink;
+            font-size: 0.95rem;
+            margin-bottom: 12px;
+        }
+
+        
+        input[type="text"] {
+            width: 60px;
+            padding: 10px;
+            font-size: 1.2rem;
+            text-align: center;
+            border: 2px solid black;
+            border-radius: 6px;
+            outline: none;
+            transition: border-color 0.3s ease;
+            margin-right: 8px;
+	    
+        }
+
+        
+        button {
+            background-color: green;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.1s ease;
+        }
+
+        button:hover {
+            background-color: green;
+        }
+
+        button:active {
+            transform: scale(0.98);
+        }
+
+        
+        h3 {
+            margin-top: 20px;
+            min-height: 24px; 
+            color: brown;
+            font-size: 1.1rem;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <h2>Vowel or Consonant Checker</h2>
+        
+        <p>Enter a character:</p>
+        <input type="text" id="letterInput" maxlength="1" autocomplete="off">
+        <button onclick="checkLetter()">Check</button>
+
+        <h3 id="resultDisplay"></h3>
+    </div>
+
+    <script>
+    function checkLetter() {
+         var letter = document.getElementById("letterInput").value;
+
+        
+        if (!letter) {
+            document.getElementById("resultDisplay").textContent = "Please enter a letter.";
+            return;
+        }
+
+        
+        letter = letter.toLowerCase();
+
+        var resultText = "";
+
+        if (letter === 'a' || letter === 'e' || letter === 'i' || letter === 'o' || letter === 'u') {
+            resultText = "'" + letter.toUpperCase() + "' is a vowel.";
+        } else if (letter >= 'a' && letter <= 'z') {
+            resultText = "'" + letter.toUpperCase() + "' is a consonant.";
+        } else {
+            resultText = "Please enter a valid letter.";
+        }
+
+        
+        document.getElementById("resultDisplay").textContent = resultText;
+    }
+    </script>
+
+</body>
+</html>
